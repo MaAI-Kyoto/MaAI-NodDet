@@ -3,5 +3,7 @@
 models
 data
 docs
+!docs/pypi.md
 tests
 *.egg-info
+dist

@@ -17,6 +17,12 @@ tags:
 Nod detection from video and speech, for [MaAI-NodDet](https://github.com/MaAI-Kyoto/MaAI-NodDet).
 The models detect the head nods of one person in a conversation.
 
+<p align="center">
+<img src="assets/demo.gif" width="880" alt="Demo of the online detector">
+<br>
+<sub>Output of the online detector (no lookahead) on a recorded video. The face is replaced with a synthetic face.</sub>
+</p>
+
 | File | Detector | Use |
 |---|---|---|
 | `online/model.pt` | causal: decides every 40 ms without looking ahead | real-time detection in dialogue systems (`NodDetector`, `maai-noddet serve`) |
@@ -66,6 +72,8 @@ The table gives event F1 at a threshold of 0.5 on held-out test conversations. A
 |---|---|---|---|---|
 | Ours (Japanese, two-party) | 0.857 | 0.863 | 0.880 | 0.884 |
 | Chiba (Japanese, three-party) | 0.729 | 0.734 | 0.757 | 0.759 |
+
+<img src="assets/performance.png" width="720" alt="Event F1 of the online and offline models">
 
 **Speed.** The online model runs in about 18 ms per frame on a desktop CPU (Intel Core i5-14600, 4 threads), including face tracking and optical flow.
 

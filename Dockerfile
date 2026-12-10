@@ -13,7 +13,8 @@ ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
 # moshi (Mimi) needs torch < 2.10; pin the installed build so the next step cannot swap it for the CUDA wheel on PyPI
 RUN pip install --no-cache-dir "torch>=2.2,<2.10" --index-url ${TORCH_INDEX} \
     && pip freeze | grep -i "^torch==" > /tmp/torch-constraint.txt
-COPY pyproject.toml README.md LICENSE ./
+COPY pyproject.toml LICENSE THIRD_PARTY_NOTICES.md ./
+COPY docs/pypi.md ./docs/pypi.md
 COPY src ./src
 RUN pip install --no-cache-dir -c /tmp/torch-constraint.txt .
 

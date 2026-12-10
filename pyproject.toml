@@ -1,13 +1,24 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "maai-noddet"
 version = "0.1.0"
 description = "Nod detection from video and speech: offline annotation aid and real-time server"
-readme = "README.md"
-license = { text = "MIT" }
+readme = "docs/pypi.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "MaAI Development Team" }]
+keywords = ["head nod", "nod detection", "nonverbal behavior", "spoken dialogue system", "multimodal", "annotation", "ELAN"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Video",
+]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",
@@ -22,6 +33,11 @@ dependencies = [
     "aiohttp>=3.9",
     "Pillow>=10",
 ]
+
+[project.urls]
+Homepage = "https://github.com/MaAI-Kyoto/MaAI-NodDet"
+Documentation = "https://github.com/MaAI-Kyoto/MaAI-NodDet#readme"
+Models = "https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja"
 
 [project.optional-dependencies]
 mic = ["sounddevice>=0.4"]
