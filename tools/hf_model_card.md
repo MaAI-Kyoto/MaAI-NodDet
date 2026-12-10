@@ -31,7 +31,7 @@ The models detect the head nods of one person in a conversation.
 MaAI-NodDet downloads these files automatically. Install it with:
 
 ```bash
-pip install git+https://github.com/MaAI-Kyoto/MaAI-NodDet.git
+pip install maai-noddet
 ```
 
 then use one of the two commands:

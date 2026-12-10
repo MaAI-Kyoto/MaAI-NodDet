@@ -11,6 +11,8 @@
 📄 README: <a href="README.md">English</a> | <a href="README_JP.md">Japanese (日本語)</a>
 <br>
 🤗 Models: <a href="https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja">Taiga-Mori/maai-head-nod-detector-ja</a>
+<br>
+📦 PyPI: <a href="https://pypi.org/project/maai-noddet/">maai-noddet</a>
 </p>
 
 <p align="center">
@@ -39,7 +41,8 @@ MaAI-NodDet is part of the [MaAI](https://github.com/MaAI-Kyoto/MaAI) family. Ma
 ## 🚀 Getting Started
 
 ```bash
-pip install git+https://github.com/MaAI-Kyoto/MaAI-NodDet.git
+pip install maai-noddet
+pip install "maai-noddet[mic]"   # with microphone input (NodInput.Mic)
 ```
 
 > 💡 **Note:** Install the PyTorch build that matches your machine first if you want to use a GPU. The detectors themselves run fine on a CPU.
