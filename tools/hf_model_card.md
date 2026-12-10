@@ -25,8 +25,8 @@ The models detect the head nods of one person in a conversation.
 
 | File | Detector | Use |
 |---|---|---|
-| `online/model.pt` | causal: decides every 40 ms without looking ahead | real-time detection in dialogue systems (`NodDetector`, `maai-noddet serve`) |
-| `offline/model.pt` | sees the whole recording | annotation aid, output as ELAN / CSV (`NodAnnotator`, `maai-noddet annotate`) |
+| `nod_det_online_mimi_state_dict_jp_25hz_8000msec.pt` | causal: decides every 40 ms without looking ahead | real-time detection in dialogue systems (`NodDetector`, `maai-noddet serve`) |
+| `nod_det_offline_mimi_state_dict_jp_25hz_60000msec.pt` | sees the whole recording | annotation aid, output as ELAN / CSV (`NodAnnotator`, `maai-noddet annotate`) |
 
 MaAI-NodDet downloads these files automatically. Install it with:
 
@@ -124,8 +124,8 @@ The model weights are released under the MIT License.
 
 [MaAI-NodDet](https://github.com/MaAI-Kyoto/MaAI-NodDet) の日本語用の頷き検出モデルです。
 - **2 つのモデル**
-  - `online/model.pt` は、リアルタイム用の因果的なモデルです。
-  - `offline/model.pt` は、録画全体を見るアノテーション補助用のモデルです。
+  - `nod_det_online_mimi_state_dict_jp_25hz_8000msec.pt` は、リアルタイム用の因果的なモデルです。
+  - `nod_det_offline_mimi_state_dict_jp_25hz_60000msec.pt` は、録画全体を見るアノテーション補助用のモデルです。
 - **学習データ**：我々の 2 者雑談データ（未発表）と千葉大３人会話コーパス（伝・榎本, 2007, [doi:10.1002/9780470512470.ch17](https://doi.org/10.1002/9780470512470.ch17)）で学習しました。
 - **引用**：論文と我々の 2 者雑談データは *coming soon* 🚧 です。千葉大３人会話コーパスで元から頷きのアノテーションが付いているのはセッション 2 だけで、セッション 1 と 3 は Mori ら (2025) がアノテーションしました。モデルを使う場合は、伝・榎本 (2007) と Mori ら (2025)「Structure of Nods in Conversation」(PLOS ONE) を引用してください（BibTeX は上の Citation にあります）。
 - **ライセンス**：MIT です。

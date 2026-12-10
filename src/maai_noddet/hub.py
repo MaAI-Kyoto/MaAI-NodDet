@@ -1,9 +1,10 @@
 """Locating and loading the released models and the MediaPipe face model.
 
-A model is given by name ("offline" / "online") or by the path of a model file. Names are looked up in
-``$MAAI_NODDET_MODEL_DIR`` (default: ``models/`` of a source checkout), then in the cache
-(``~/.cache/maai_noddet``), and finally downloaded from Hugging Face (``$MAAI_NODDET_HF_REPO``, default: the Japanese models
-``Taiga-Mori/maai-head-nod-detector-ja``).
+A model is given by name ("offline" / "online") or by the path of a model file. A name stands for the file in
+``MODEL_FILES``, which is looked up in ``$MAAI_NODDET_MODEL_DIR`` (default: ``models/`` of a source checkout), then in
+the cache (``~/.cache/maai_noddet``), and finally downloaded from Hugging Face (``$MAAI_NODDET_HF_REPO``, default: the
+Japanese models ``maai-kyoto/nod_det_jp``). File names follow the other MaAI models:
+``<task>_<mode>_<audio encoder>_state_dict_<language>_<frame rate>_<context>.pt``.
 """
 from __future__ import annotations
 
@@ -18,8 +19,12 @@ import torch
 from .model import NodNet
 
 FORMAT = "maai-noddet/1"
-MODEL_NAMES = ("offline", "online")
-HF_REPO = os.environ.get("MAAI_NODDET_HF_REPO") or "Taiga-Mori/maai-head-nod-detector-ja"
+MODEL_FILES = {
+    "online": "nod_det_online_mimi_state_dict_jp_25hz_8000msec.pt",     # causal, attends to the past 8 s
+    "offline": "nod_det_offline_mimi_state_dict_jp_25hz_60000msec.pt",  # bidirectional, 60 s windows
+}
+MODEL_NAMES = tuple(MODEL_FILES)
+HF_REPO = os.environ.get("MAAI_NODDET_HF_REPO") or "maai-kyoto/nod_det_jp"
 FACE_MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/"
                   "face_landmarker.task")
 CACHE = Path(os.environ.get("MAAI_NODDET_CACHE", Path.home() / ".cache" / "maai_noddet"))
@@ -55,12 +60,13 @@ def resolve(name_or_path):
         return p
     if name_or_path not in MODEL_NAMES:
         raise ValueError(f"unknown model {name_or_path!r}: give one of {MODEL_NAMES} or a model file")
+    file = MODEL_FILES[name_or_path]
     for base in (model_dir(), CACHE):
-        q = base / name_or_path / "model.pt"
+        q = base / file
         if q.exists():
             return q
     from huggingface_hub import hf_hub_download
-    return Path(hf_hub_download(HF_REPO, f"{name_or_path}/model.pt", cache_dir=CACHE / "hf"))
+    return Path(hf_hub_download(HF_REPO, file, cache_dir=CACHE / "hf"))
 
 
 def load_model(name_or_path="online", device="cpu"):

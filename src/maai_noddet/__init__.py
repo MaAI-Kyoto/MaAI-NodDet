@@ -5,5 +5,5 @@ from .io import NodInput, NodOutput
 from .offline import NodAnnotator
 from .online import NodDetector
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["NodAnnotator", "NodDetector", "NodInput", "NodOutput", "Segment", "load_model", "segments"]

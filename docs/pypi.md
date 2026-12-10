@@ -2,7 +2,7 @@
 
 **Nod detection** from video and speech — **real time** for conversational AI, **offline** for annotation.
 
-<img src="https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja/resolve/main/assets/demo.gif" width="880" alt="Demo of the online detector">
+<img src="https://huggingface.co/maai-kyoto/nod_det_jp/resolve/main/assets/demo.gif" width="880" alt="Demo of the online detector">
 
 MaAI-NodDet detects the head nods of a person in a conversation.
 - **Inputs.** The person's head motion in a camera video and, optionally, the person's own voice and the partner's voice.
@@ -19,7 +19,7 @@ pip install maai-noddet
 pip install "maai-noddet[mic]"   # with microphone input (sounddevice)
 ```
 
-The models are downloaded automatically on first use from [Hugging Face](https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja).
+The models are downloaded automatically on first use from [Hugging Face](https://huggingface.co/maai-kyoto/nod_det_jp).
 
 ## Use
 

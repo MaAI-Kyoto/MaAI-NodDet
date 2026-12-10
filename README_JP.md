@@ -10,7 +10,7 @@
 <p align="center">
 📄 README: <a href="README.md">English</a> | <a href="README_JP.md">Japanese (日本語)</a>
 <br>
-🤗 モデル: <a href="https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja">Taiga-Mori/maai-head-nod-detector-ja</a>
+🤗 モデル: <a href="https://huggingface.co/maai-kyoto/nod_det_jp">maai-kyoto/nod_det_jp</a>
 <br>
 📦 PyPI: <a href="https://pypi.org/project/maai-noddet/">maai-noddet</a>
 </p>
@@ -34,6 +34,7 @@ MaAI-NodDet は [MaAI](https://github.com/MaAI-Kyoto/MaAI) の一部です。MaA
 
 ## 🆕 更新情報
 
+- v0.1.1：モデルを [maai-kyoto/nod_det_jp](https://huggingface.co/maai-kyoto/nod_det_jp) に移し、ファイル名をほかの MaAI のモデルに揃えました（2026 年 12 月）
 - 初版を公開：日本語のオフライン版・オンライン版モデル、アノテーション用の CLI、ブラウザのデモ付きの WebSocket サーバー、Docker（2026 年 12 月）
 
 <br>
@@ -47,7 +48,7 @@ pip install "maai-noddet[mic]"   # マイク入力（NodInput.Mic）も使う場
 
 > 💡 **注意：** GPU を使う場合は、先に環境に合った PyTorch を入れてください。検出器自体は CPU で十分に動きます。
 
-モデルは、初めて使うときに [Hugging Face](https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja) から自動でダウンロードされます。MediaPipe の顔モデル（Apache-2.0）と Mimi 音声エンコーダ（CC BY 4.0）も同様です。
+モデルは、初めて使うときに [Hugging Face](https://huggingface.co/maai-kyoto/nod_det_jp) から自動でダウンロードされます。MediaPipe の顔モデル（Apache-2.0）と Mimi 音声エンコーダ（CC BY 4.0）も同様です。
 
 **録画をアノテーションする**（オフライン版。`interview.nod.eaf` と `interview.nod.csv` を出力）：
 

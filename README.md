@@ -10,7 +10,7 @@
 <p align="center">
 📄 README: <a href="README.md">English</a> | <a href="README_JP.md">Japanese (日本語)</a>
 <br>
-🤗 Models: <a href="https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja">Taiga-Mori/maai-head-nod-detector-ja</a>
+🤗 Models: <a href="https://huggingface.co/maai-kyoto/nod_det_jp">maai-kyoto/nod_det_jp</a>
 <br>
 📦 PyPI: <a href="https://pypi.org/project/maai-noddet/">maai-noddet</a>
 </p>
@@ -34,6 +34,7 @@ MaAI-NodDet is part of the [MaAI](https://github.com/MaAI-Kyoto/MaAI) family. Ma
 
 ## 🆕 Update
 
+- v0.1.1: the models moved to [maai-kyoto/nod_det_jp](https://huggingface.co/maai-kyoto/nod_det_jp) and their files were renamed after the other MaAI models (December 2026)
 - First release: offline and online Japanese models, annotation CLI, WebSocket server with a browser demo, Docker (December 2026)
 
 <br>
@@ -47,7 +48,7 @@ pip install "maai-noddet[mic]"   # with microphone input (NodInput.Mic)
 
 > 💡 **Note:** Install the PyTorch build that matches your machine first if you want to use a GPU. The detectors themselves run fine on a CPU.
 
-The models are downloaded automatically on first use from [Hugging Face](https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja). So are the MediaPipe face model (Apache-2.0) and the Mimi speech encoder (CC BY 4.0).
+The models are downloaded automatically on first use from [Hugging Face](https://huggingface.co/maai-kyoto/nod_det_jp). So are the MediaPipe face model (Apache-2.0) and the Mimi speech encoder (CC BY 4.0).
 
 **Annotate a recording** (offline detector, writes `interview.nod.eaf` and `interview.nod.csv`):
 

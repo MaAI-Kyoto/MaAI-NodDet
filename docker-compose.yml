@@ -7,10 +7,10 @@ services:
     ports:
       - "127.0.0.1:8765:8765"   # the browser allows the camera on http://localhost only (or https)
     volumes:
-      - ./models:/models          # offline/model.pt, online/model.pt
+      - ./models:/models          # optional: model files (downloaded into the cache otherwise)
       - noddet-cache:/cache       # MediaPipe face model and Mimi weights, downloaded once
       - ./data:/data              # videos and audio for annotate (outputs are written next to them)
     environment:
-      - MAAI_NODDET_HF_REPO=${MAAI_NODDET_HF_REPO:-Taiga-Mori/maai-head-nod-detector-ja}
+      - MAAI_NODDET_HF_REPO=${MAAI_NODDET_HF_REPO:-maai-kyoto/nod_det_jp}
 volumes:
   noddet-cache:

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "maai-noddet"
-version = "0.1.0"
+version = "0.1.1"
 description = "Nod detection from video and speech: offline annotation aid and real-time server"
 readme = "docs/pypi.md"
 license = "MIT"
@@ -37,7 +37,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/MaAI-Kyoto/MaAI-NodDet"
 Documentation = "https://github.com/MaAI-Kyoto/MaAI-NodDet#readme"
-Models = "https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja"
+Models = "https://huggingface.co/maai-kyoto/nod_det_jp"
 
 [project.optional-dependencies]
 mic = ["sounddevice>=0.4"]

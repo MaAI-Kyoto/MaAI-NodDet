@@ -18,7 +18,7 @@ COPY docs/pypi.md ./docs/pypi.md
 COPY src ./src
 RUN pip install --no-cache-dir -c /tmp/torch-constraint.txt .
 
-# models (offline / online model.pt) and downloads (MediaPipe face model, Mimi) live in volumes
+# models (optional local model files) and downloads (MediaPipe face model, Mimi) live in volumes
 ENV MAAI_NODDET_MODEL_DIR=/models \
     MAAI_NODDET_CACHE=/cache \
     HF_HOME=/cache/hf

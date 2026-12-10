@@ -17,7 +17,7 @@ These are not part of this repository. They are downloaded on first use.
 ## MaAI-NodDet models
 
 The trained nod detectors (`offline`, `online`) are distributed separately from the code, on Hugging Face
-([Taiga-Mori/maai-head-nod-detector-ja](https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja)), under the
+([maai-kyoto/nod_det_jp](https://huggingface.co/maai-kyoto/nod_det_jp)), under the
 MIT License.
 - The released models were trained on our two-party casual conversations in Japanese (not yet published) and the
   Chiba University 3-party Conversation Corpus (Den and Enomoto, 2007).
