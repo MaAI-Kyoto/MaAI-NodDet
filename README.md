@@ -13,6 +13,12 @@
 🤗 Models: <a href="https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja">Taiga-Mori/maai-head-nod-detector-ja</a>
 </p>
 
+<p align="center">
+<img src="docs/img/demo.gif" width="880" alt="Demo of the online detector">
+<br>
+<sub>Output of the online detector (no lookahead) on a recorded video. The face is replaced with a synthetic face.</sub>
+</p>
+
 <b>MaAI-NodDet</b> detects the head nods of a person in a conversation.
 - **Inputs.** It looks at the person's head motion in a camera video. It can also listen to the person's own voice and to the conversation partner's voice.
 - **Two detectors.**

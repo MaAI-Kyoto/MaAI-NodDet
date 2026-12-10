@@ -13,6 +13,12 @@
 🤗 モデル: <a href="https://huggingface.co/Taiga-Mori/maai-head-nod-detector-ja">Taiga-Mori/maai-head-nod-detector-ja</a>
 </p>
 
+<p align="center">
+<img src="docs/img/demo.gif" width="880" alt="オンライン版のデモ">
+<br>
+<sub>録画した動画にオンライン版（先読みなし）をかけた出力です。顔は合成した顔に置き換えています。</sub>
+</p>
+
 <b>MaAI-NodDet</b> は、会話中の人の頷きを検出するソフトウェアです。
 - **入力**：カメラ映像に映った頭の動きを見ます。本人の声と会話相手の声も、あれば使います。
 - **2 つの検出器**
