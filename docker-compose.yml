@@ -1,0 +1,16 @@
+# docker compose up                  : server and browser demo on http://localhost:8765 (CPU)
+# docker compose run --rm noddet annotate /data/VIDEO.mp4 [--self-audio /data/a.wav]
+services:
+  noddet:
+    build: .
+    image: maai-noddet:latest
+    ports:
+      - "127.0.0.1:8765:8765"   # the browser allows the camera on http://localhost only (or https)
+    volumes:
+      - ./models:/models          # offline/model.pt, online/model.pt
+      - noddet-cache:/cache       # MediaPipe face model and Mimi weights, downloaded once
+      - ./data:/data              # videos and audio for annotate (outputs are written next to them)
+    environment:
+      - MAAI_NODDET_HF_REPO=${MAAI_NODDET_HF_REPO:-Taiga-Mori/maai-head-nod-detector-ja}
+volumes:
+  noddet-cache:

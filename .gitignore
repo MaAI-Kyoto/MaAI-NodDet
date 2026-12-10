@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+# trained models are distributed separately (Hugging Face)
+models/**/*.pt
+# outputs of examples
+*.nod.eaf
+*.nod.csv
+*.prob.npy
+data/

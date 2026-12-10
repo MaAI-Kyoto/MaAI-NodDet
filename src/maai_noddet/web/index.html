@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaAI-NodDet — 頷き検出テスト</title>
+<link rel="icon" href="/static/logo.png">
+<style>
+/* colors and shapes follow the MaAI-SDS UI guidelines (docs/ui-guidelines.md); the plot follows the MaAI plot */
+:root {
+  --bg: #14171d; --panel: #1b212b; --panel-2: #232b38; --input: #11161e; --line: #333d4d;
+  --text: #e6e9ef; --muted: #97a3b6; --accent: #4f9cf9; --ok: #55c98a; --warn: #e6b455; --err: #e2685f; --idle: #5b6577;
+  --nod: #f5bd00; --nod-2: #f57800; --thr: #50c878;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 13px/1.5 "Yu Gothic UI", "Segoe UI", "Meiryo UI", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  color: var(--text); background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+.num { font-variant-numeric: tabular-nums; }
+.cap { font-size: 11.5px; color: var(--muted); }
+header { flex: none; display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+header img { height: 30px; }
+header h1 { margin: 0; font-size: 15px; font-weight: 700; }
+header h1 small { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 12px; }
+.spacer { flex: 1; }
+.lamp { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.lamp i { width: 8px; height: 8px; border-radius: 50%; background: var(--idle); }
+.lamp.ok i { background: var(--ok); } .lamp.warn i { background: var(--warn); } .lamp.err i { background: var(--err); }
+.btn { appearance: none; font: inherit; color: var(--text); cursor: pointer; white-space: nowrap; padding: 6px 14px;
+  border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); }
+.btn:hover { border-color: var(--muted); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+select, input[type=number] { font: inherit; color: var(--text); background: var(--input); border: 1px solid var(--line);
+  border-radius: 4px; padding: 5px 8px; width: 100%; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; padding: 14px 18px; }
+.col { display: flex; flex-direction: column; gap: 14px; min-height: 0; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.card h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
+/* camera */
+.stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0b0d11; }
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mirror { transform: scaleX(-1); }
+.stage::after { content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none; transition: box-shadow .15s; }
+.stage.nodding::after { box-shadow: inset 0 0 0 3px var(--nod), inset 0 0 60px rgba(245,189,0,.25); }
+.badge { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); padding: 4px 16px; border-radius: 4px;
+  background: var(--nod); color: #14171d; font-weight: 700; letter-spacing: .08em; opacity: 0; transition: opacity .1s; }
+.stage.nodding .badge { opacity: 1; }
+.hud { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 6px; }
+.hud span { background: rgba(17,22,30,.8); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; font-size: 11.5px; color: var(--muted); }
+.setup { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,23,29,.92); z-index: 2; }
+.stage.live .setup { display: none; }
+.setup-box { width: min(420px, 92%); display: grid; gap: 10px; }
+.setup-box p { margin: 0 0 6px; color: var(--muted); }
+.row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; }
+.facewarn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 8px 16px; border-radius: 4px;
+  background: rgba(17,22,30,.85); color: var(--warn); font-weight: 600; display: none; }
+.facewarn.show { display: block; }
+/* plot */
+.plot { flex: none; height: clamp(150px, 24vh, 220px); padding: 10px 14px; display: flex; flex-direction: column; }
+.legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle; }
+canvas#plot { flex: 1; min-height: 0; width: 100%; }
+/* side */
+.side-card { padding: 12px 14px; }
+.big { font-size: 40px; font-weight: 700; line-height: 1.1; }
+.big small { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.kpis .v { font-size: 22px; font-weight: 700; }
+.sl { display: grid; grid-template-columns: 110px 1fr 40px; gap: 8px; align-items: center; margin: 4px 0; }
+.sl output { text-align: right; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.log { flex: 1; min-height: 120px; padding: 12px 14px; display: flex; flex-direction: column; }
+#log { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; min-height: 0; font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; }
+#log li { padding: 3px 0; border-bottom: 1px solid rgba(51,61,77,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#log .s { color: var(--nod); } #log .e { color: var(--muted); }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px;
+  background: var(--panel-2); border: 1px solid var(--err); color: var(--text); display: none; z-index: 9; }
+.toast.show { display: block; }
+@media (max-width: 960px), (max-height: 560px) {
+  body { overflow: auto; display: block; } main { grid-template-columns: 1fr; } .stage { flex: none; aspect-ratio: 4 / 3; }
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="/static/logo.png" alt="MaAI">
+  <h1>NodDet<small>頷き検出テスト</small></h1>
+  <div class="spacer"></div>
+  <span class="lamp" id="srvLamp"><i></i><span id="srvText">サーバーに接続中…</span></span>
+  <span class="lamp" id="runLamp"><i></i><span id="runText">停止</span></span>
+  <button class="btn" id="stop" disabled>停止</button>
+</header>
+<main>
+  <div class="col">
+    <section class="card stage" id="stage">
+      <video id="video" class="mirror" autoplay muted playsinline></video>
+      <canvas id="overlay" class="mirror"></canvas>
+      <div class="badge">NOD</div>
+      <div class="facewarn" id="facewarn">顔が見えません</div>
+      <div class="hud num"><span id="hFps">— fps</span><span id="hMs">処理 — ms</span><span id="hAudio">音声 —</span></div>
+      <div class="setup">
+        <div class="setup-box">
+          <p>カメラに向かってうなずいてみてください。オンライン版のモデルが 40 ms ごとに、未来を見ずに頷きを判定します。</p>
+          <div class="row"><span class="cap">カメラ</span><select id="cam"></select></div>
+          <div class="row"><span class="cap">マイク（本人の声）</span><select id="mic"></select></div>
+          <div class="row"><span class="cap">言語</span><select id="lang"></select></div>
+          <button class="btn primary" id="start">検出開始</button>
+          <span class="cap">映像と音声はサーバーでその場で処理し、保存しません。</span>
+        </div>
+      </div>
+    </section>
+    <section class="card plot">
+      <div style="display:flex;align-items:center;gap:12px">
+        <h2 style="margin:0">頷き確率（直近 20 秒）</h2><div class="spacer"></div>
+        <div class="legend"><span><i style="background:var(--nod)"></i>頷き確率</span>
+          <span><i style="background:rgba(245,189,0,.35);height:8px"></i>頷き（nod_start〜nod_end）</span>
+          <span><i style="background:repeating-linear-gradient(90deg,var(--thr) 0 3px,transparent 3px 6px)"></i>開始しきい値</span></div>
+      </div>
+      <canvas id="plot"></canvas>
+    </section>
+  </div>
+  <aside class="col">
+    <section class="card side-card">
+      <h2>頷き確率</h2>
+      <div class="big num"><span id="pct">–</span><small>%</small></div>
+      <div class="kpis" style="margin-top:8px">
+        <div><div class="cap">頷き回数</div><div class="v num" id="count">0</div></div>
+        <div><div class="cap">毎分</div><div class="v num" id="rate">0.0</div></div>
+        <div><div class="cap">顔の検出率</div><div class="v num" id="face">–</div></div>
+      </div>
+    </section>
+    <section class="card side-card">
+      <h2>イベントの判定（サーバー側）</h2>
+      <div class="sl"><span class="cap">開始しきい値</span><input type="range" id="on" min="0.05" max="0.95" step="0.01"><output id="onv" class="num"></output></div>
+      <div class="sl"><span class="cap">終了しきい値</span><input type="range" id="off" min="0.05" max="0.95" step="0.01"><output id="offv" class="num"></output></div>
+      <div class="sl"><span class="cap">終了の保持（秒）</span><input type="range" id="hold" min="0" max="0.5" step="0.04"><output id="holdv" class="num"></output></div>
+      <span class="cap">確率が開始しきい値に達すると nod_start、終了しきい値を下回った状態が保持時間続くと nod_end を出します。変更は接続中の全クライアントに効きます。</span>
+    </section>
+    <section class="card log">
+      <h2>イベント（/ws/events と同じ内容）</h2>
+      <ul id="log"></ul>
+    </section>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const FPS = 25, WINDOW = 20, KIND_FRAME = 1, KIND_SELF = 2;
+let info = null, ws = null, stream = null, running = false, t0 = 0, recv = 0, inflight = false, viewOnly = false;
+let frames = [], nods = [], cur = null, audioCtx = null, audioNode = null, lastJ = null, rtt = 0;
+const canvas = document.createElement("canvas"), cctx = canvas.getContext("2d");
+const wsURL = path => (location.protocol === "https:" ? "wss://" : "ws://") + location.host + path;
+function lamp(id, text, cls) { $(id + "Text").textContent = text; $(id + "Lamp").className = "lamp " + (cls || ""); }
+let tt; function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("show"), 5000); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
+
+// ---- server info, thresholds ----
+async function loadInfo() {
+  try {
+    info = await (await fetch("/api/info")).json();
+    const name = info.model.split("/").slice(-2).join("/");
+    lamp("srv", `${name} · ${info.device.toUpperCase()} · ${info.audio ? "音声あり" : "映像のみ"}`, "ok");
+    $("lang").innerHTML = info.languages.map(l => `<option value="${l}">${{ja: "日本語", en: "英語"}[l] || l}</option>`).join("");
+    for (const k of ["on", "off", "hold"]) $(k).value = info[k];
+    showThr();
+    if (!info.audio) { $("mic").innerHTML = "<option value=''>（サーバーで音声が無効）</option>"; $("mic").disabled = true; }
+    if (info.capture) startViewOnly();
+  } catch (e) { lamp("srv", "サーバーに接続できません", "err"); }
+}
+function showThr() { for (const k of ["on", "off", "hold"]) $(k + "v").textContent = (+$(k).value).toFixed(2); }
+for (const k of ["on", "off", "hold"]) $(k).oninput = () => {
+  if (+$("off").value > +$("on").value) $("off").value = $("on").value;
+  showThr();
+  if (ws?.readyState === 1) ws.send(JSON.stringify({type: "thresholds", on: +$("on").value, off: +$("off").value, hold: +$("hold").value}));
+};
+async function listDevices() {
+  const devs = await navigator.mediaDevices.enumerateDevices();
+  const fill = (sel, kind, none) => {
+    const keep = sel.value;
+    sel.innerHTML = (none ? `<option value="">${none}</option>` : "") + devs.filter(d => d.kind === kind)
+      .map((d, i) => `<option value="${d.deviceId}">${esc(d.label || (kind === "videoinput" ? "カメラ " : "マイク ") + (i + 1))}</option>`).join("");
+    if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+  };
+  fill($("cam"), "videoinput");
+  if (info?.audio) fill($("mic"), "audioinput", "使わない（映像のみ）");
+}
+
+// ---- browser camera -> /ws/stream ----
+async function start() {
+  if (running) return;
+  if (!navigator.mediaDevices?.getUserMedia) return toast("このページではカメラを使えません。http://localhost か https で開いてください。");
+  const micId = info?.audio ? $("mic").value : "";
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {deviceId: $("cam").value ? {exact: $("cam").value} : undefined, width: 640, height: 480, frameRate: FPS},
+      audio: micId ? {deviceId: {exact: micId}, echoCancellation: true, noiseSuppression: false, autoGainControl: false} : false});
+  } catch (e) { return toast("カメラ／マイクを開けません: " + e.message); }
+  $("video").srcObject = stream; await $("video").play(); await listDevices();
+  ws = new WebSocket(wsURL("/ws/stream")); ws.binaryType = "arraybuffer";
+  await new Promise((ok, ng) => { ws.onopen = ok; ws.onerror = () => ng(); }).catch(() => null);
+  if (ws.readyState !== 1) return toast("WebSocket に接続できません");
+  ws.onmessage = e => onMessage(JSON.parse(e.data));
+  ws.onclose = () => { if (running) stop("サーバーとの接続が切れました"); };
+  ws.send(JSON.stringify({type: "reset", lang: $("lang").value, agc: true}));
+  reset(); running = true; t0 = performance.now();
+  $("stage").classList.add("live"); $("stop").disabled = false;
+  lamp("run", "検出中", "ok");
+  if (micId) startAudio();
+  loop();
+}
+function reset() { frames = []; nods = []; cur = null; recv = 0; $("log").innerHTML = ""; $("count").textContent = "0"; }
+function stop(text) {
+  running = false; ws?.close(); ws = null;
+  stream?.getTracks().forEach(t => t.stop()); stream = null;
+  audioNode?.disconnect(); audioCtx?.close(); audioNode = audioCtx = null;
+  $("stage").classList.remove("live", "nodding"); $("stop").disabled = true;
+  lamp("run", text ? "異常" : "停止", text ? "err" : "");
+  if (text) toast(text);
+}
+$("start").onclick = start; $("stop").onclick = () => stop();
+async function startAudio() {
+  audioCtx = new AudioContext();
+  const src = audioCtx.createMediaStreamSource(stream);
+  const code = `class P extends AudioWorkletProcessor { constructor(){super();this.b=new Float32Array(2048);this.n=0}
+    process(i){const x=i[0][0];if(!x)return true;for(let k=0;k<x.length;k++){this.b[this.n++]=x[k];
+    if(this.n===2048){this.port.postMessage(this.b.slice());this.n=0}}return true}} registerProcessor('pcm',P);`;
+  await audioCtx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], {type: "application/javascript"})));
+  audioNode = new AudioWorkletNode(audioCtx, "pcm");
+  audioNode.port.onmessage = e => {
+    if (!running || ws?.readyState !== 1) return;
+    const pcm = e.data, buf = new ArrayBuffer(5 + pcm.byteLength), v = new DataView(buf);
+    v.setUint8(0, KIND_SELF); v.setUint32(1, audioCtx.sampleRate, true); new Float32Array(buf, 5).set(pcm);
+    ws.send(buf);
+  };
+  src.connect(audioNode);
+  const mute = audioCtx.createGain(); mute.gain.value = 0; audioNode.connect(mute).connect(audioCtx.destination);
+}
+async function loop() {  // one frame in flight, 25 fps
+  while (running) {
+    const at = performance.now(), v = $("video");
+    if (v.videoWidth && !inflight) {
+      canvas.width = v.videoWidth; canvas.height = v.videoHeight; cctx.drawImage(v, 0, 0);
+      const jpeg = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.8));
+      const body = new Uint8Array(await jpeg.arrayBuffer()), buf = new ArrayBuffer(9 + body.length), dv = new DataView(buf);
+      dv.setUint8(0, KIND_FRAME); dv.setFloat64(1, (at - t0) / 1000, true); new Uint8Array(buf, 9).set(body);
+      if (!running) break;
+      inflight = at; ws.send(buf);
+    }
+    await new Promise(r => setTimeout(r, Math.max(0, 1000 / FPS - (performance.now() - at))));
+  }
+}
+
+// ---- server camera (--camera): show /ws/events?all=1 ----
+function startViewOnly() {
+  viewOnly = true; $("stage").classList.add("live"); $("video").style.display = "none";
+  $("stage").insertAdjacentHTML("beforeend", '<div class="facewarn show" style="color:var(--muted)">サーバーのカメラで検出中（映像は表示しません）</div>');
+  ws = new WebSocket(wsURL("/ws/events?all=1"));
+  ws.onmessage = e => onMessage(JSON.parse(e.data));
+  ws.onclose = () => lamp("run", "接続が切れました", "err");
+  running = true; lamp("run", "検出中（サーバーのカメラ）", "ok");
+}
+
+// ---- results and events ----
+function onMessage(m) {
+  if (m.type === "error") return toast("サーバー: " + m.error);
+  if (m.type === "result") {
+    if (inflight) { rtt = performance.now() - inflight; inflight = false; }
+    onResult(m);
+    if (m.event) onEvent(m.event);
+  }
+}
+function onResult(j) {
+  recv++; lastJ = j;
+  frames.push({t: j.t, p: j.p}); if (frames.length > FPS * WINDOW * 2) frames.splice(0, FPS * WINDOW);
+  $("pct").textContent = j.face ? Math.round(100 * j.p) : "–";
+  $("stage").classList.toggle("nodding", j.nodding && j.face);
+  $("facewarn").classList.toggle("show", !j.face && !viewOnly);
+  if (!viewOnly) drawBox(j.box, j.nodding);
+  if (recv % 5 === 0) stats(j);
+  drawPlot();
+}
+function onEvent(e) {
+  const li = document.createElement("li");
+  if (e.type === "nod_start") {
+    cur = {start: e.t, end: null}; nods.push(cur);
+    $("count").textContent = nods.length;
+    li.className = "s"; li.textContent = `${e.t.toFixed(2)}s  nod_start  p=${e.p.toFixed(2)}`;
+  } else {
+    if (cur) cur.end = e.t; cur = null;
+    li.className = "e"; li.textContent = `${e.t.toFixed(2)}s  nod_end    ${e.duration.toFixed(2)}s  peak=${e.peak.toFixed(2)}`;
+  }
+  $("log").prepend(li);
+}
+function stats(j) {
+  const wall = viewOnly ? Math.max(j.t, 1e-3) : (performance.now() - t0) / 1000;
+  $("hFps").textContent = `${(recv / wall).toFixed(1)} fps`;
+  $("hMs").textContent = `処理 ${j.ms.total.toFixed(0)} ms` + (viewOnly ? "" : ` · 往復 ${rtt.toFixed(0)} ms`);
+  $("hAudio").textContent = j.audio.length ? `音声 ${j.audio.join("+")}` : (info?.audio ? "音声 なし" : "音声 無効");
+  $("rate").textContent = (nods.length / Math.max(wall / 60, 1 / 60)).toFixed(1);
+  $("face").textContent = j.face ? "○" : "×";
+}
+function drawBox(box, on) {
+  const c = $("overlay"), v = $("video");
+  if (c.width !== v.videoWidth) { c.width = v.videoWidth || 640; c.height = v.videoHeight || 480; }
+  const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
+  if (!box) return;
+  g.lineWidth = Math.max(2, c.width / 260); g.strokeStyle = on ? "#f5bd00" : "rgba(79,156,249,.9)";
+  g.strokeRect(box[0] * c.width, box[1] * c.height, (box[2] - box[0]) * c.width, (box[3] - box[1]) * c.height);
+}
+function drawPlot() {
+  const c = $("plot"), dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+  if (!W || !H) return;
+  if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const L = 34, R = W - 6, T = 6, B = H - 18;
+  const now = frames.length ? frames[frames.length - 1].t : 0, t1 = Math.max(now, WINDOW), ta = t1 - WINDOW;
+  const X = t => L + (t - ta) / WINDOW * (R - L), Y = p => B - p * (B - T);
+  g.font = "11px system-ui"; g.fillStyle = "#97a3b6"; g.lineWidth = 1;
+  for (const p of [0, .5, 1]) { g.strokeStyle = "#262c36"; g.beginPath(); g.moveTo(L, Y(p)); g.lineTo(R, Y(p)); g.stroke();
+    g.textAlign = "right"; g.fillText(p.toFixed(1), L - 6, Y(p) + 4); }
+  g.textAlign = "center";
+  for (let s = Math.ceil(ta / 5) * 5; s <= t1; s += 5) g.fillText(s + " s", X(s), H - 3);
+  g.save(); g.beginPath(); g.rect(L, 0, R - L, H); g.clip();
+  for (const n of nods) { const e = n.end ?? now; if (e < ta) continue;
+    g.fillStyle = "rgba(245,189,0,.18)"; g.fillRect(X(n.start), T, Math.max(2, X(e) - X(n.start)), B - T); }
+  g.strokeStyle = "#50c878"; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(L, Y(+$("on").value)); g.lineTo(R, Y(+$("on").value)); g.stroke(); g.setLineDash([]);
+  const pts = frames.filter(f => f.t >= ta);
+  if (pts.length > 1) {
+    g.beginPath(); pts.forEach((f, i) => i ? g.lineTo(X(f.t), Y(f.p)) : g.moveTo(X(f.t), Y(f.p)));
+    g.strokeStyle = "#f5bd00"; g.lineWidth = 2; g.lineJoin = "round"; g.stroke();
+    g.lineTo(X(pts[pts.length - 1].t), B); g.lineTo(X(pts[0].t), B); g.closePath(); g.fillStyle = "rgba(245,189,0,.12)"; g.fill();
+  }
+  g.restore();
+}
+addEventListener("resize", drawPlot);
+navigator.mediaDevices?.addEventListener?.("devicechange", listDevices);
+loadInfo().then(() => navigator.mediaDevices && !viewOnly ? listDevices() : null);
+</script>
+</body>
+</html>

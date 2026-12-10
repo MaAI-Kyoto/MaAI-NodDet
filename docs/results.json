@@ -1,0 +1,70 @@
+{
+  "offline": {
+    "kyoto": {
+      "visual": {
+        "event_p": 0.921,
+        "event_r": 0.843,
+        "event_f1": 0.88,
+        "frame_f1": 0.859,
+        "videos": 12
+      },
+      "both": {
+        "event_p": 0.912,
+        "event_r": 0.857,
+        "event_f1": 0.884,
+        "frame_f1": 0.861,
+        "videos": 12
+      }
+    },
+    "chiba": {
+      "visual": {
+        "event_p": 0.771,
+        "event_r": 0.744,
+        "event_f1": 0.757,
+        "frame_f1": 0.72,
+        "videos": 18
+      },
+      "both": {
+        "event_p": 0.79,
+        "event_r": 0.731,
+        "event_f1": 0.759,
+        "frame_f1": 0.736,
+        "videos": 18
+      }
+    }
+  },
+  "online": {
+    "kyoto": {
+      "visual": {
+        "event_p": 0.881,
+        "event_r": 0.835,
+        "event_f1": 0.857,
+        "frame_f1": 0.826,
+        "videos": 12
+      },
+      "both": {
+        "event_p": 0.881,
+        "event_r": 0.847,
+        "event_f1": 0.863,
+        "frame_f1": 0.829,
+        "videos": 12
+      }
+    },
+    "chiba": {
+      "visual": {
+        "event_p": 0.751,
+        "event_r": 0.708,
+        "event_f1": 0.729,
+        "frame_f1": 0.684,
+        "videos": 18
+      },
+      "both": {
+        "event_p": 0.773,
+        "event_r": 0.698,
+        "event_f1": 0.734,
+        "frame_f1": 0.697,
+        "videos": 18
+      }
+    }
+  }
+}

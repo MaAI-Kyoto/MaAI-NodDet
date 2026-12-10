@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maai-noddet"
+version = "0.1.0"
+description = "Nod detection from video and speech: offline annotation aid and real-time server"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "torch>=2.1",
+    "opencv-python-headless>=4.8",
+    "mediapipe>=0.10.14",
+    "av>=12",
+    "soundfile>=0.12",
+    "moshi>=0.2.6",
+    "huggingface_hub>=0.20",
+    "aiohttp>=3.9",
+    "Pillow>=10",
+]
+
+[project.optional-dependencies]
+mic = ["sounddevice>=0.4"]
+plot = ["matplotlib>=3.7"]
+
+[project.scripts]
+maai-noddet = "maai_noddet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+maai_noddet = ["web/*"]
