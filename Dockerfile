@@ -3,17 +3,19 @@
 #   docker compose run --rm noddet annotate /data/a.mp4  -> /data/a.nod.eaf, /data/a.nod.csv
 FROM python:3.11-slim
 
-# libGL / GLib for mediapipe's OpenCV
-RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+# libGL / EGL / GLES / GLib for mediapipe and OpenCV
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libegl1 libgles2 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 # CPU build of PyTorch (set TORCH_INDEX to a CUDA index, e.g. https://download.pytorch.org/whl/cu124, for a GPU image)
 ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
-RUN pip install --no-cache-dir torch --index-url ${TORCH_INDEX}
+# moshi (Mimi) needs torch < 2.10; pin the installed build so the next step cannot swap it for the CUDA wheel on PyPI
+RUN pip install --no-cache-dir "torch>=2.2,<2.10" --index-url ${TORCH_INDEX} \
+    && pip freeze | grep -i "^torch==" > /tmp/torch-constraint.txt
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir -c /tmp/torch-constraint.txt .
 
 # models (offline / online model.pt) and downloads (MediaPipe face model, Mimi) live in volumes
 ENV MAAI_NODDET_MODEL_DIR=/models \
