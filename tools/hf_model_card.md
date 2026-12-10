@@ -76,6 +76,36 @@ The table gives event F1 at a threshold of 0.5 on held-out test conversations. A
 - **Other languages.** For languages other than Japanese, use video only.
 - **Cultural transfer.** The models were trained on Japanese conversations. How people nod differs between cultures and situations, so check the output on your own data.
 
+## Citation
+
+- **MaAI-NodDet.** The paper on the models and their evaluation: *coming soon* 🚧
+- **Ours.** Our two-party casual conversations in Japanese: *coming soon* 🚧
+- **Chiba University 3-party Conversation Corpus.** The corpus comes with nod annotations for session 2 only. The nods in sessions 1 and 3 were annotated by Mori et al. (2025). If you use these models, please cite both Den and Enomoto (2007), the corpus, and Mori et al. (2025), *Structure of Nods in Conversation*, PLOS ONE, the nod annotations of sessions 1 and 3.
+
+```bibtex
+@incollection{den2007chiba,
+  author    = {Yasuharu Den and Mika Enomoto},
+  title     = {A Scientific Approach to Conversational Informatics: Description, Analysis, and Modeling of Human Conversation},
+  booktitle = {Conversational Informatics: An Engineering Approach},
+  editor    = {Toyoaki Nishida},
+  publisher = {Wiley},
+  pages     = {305--330},
+  year      = {2007},
+  doi       = {10.1002/9780470512470.ch17}
+}
+
+@article{mori2025structure,
+  author  = {Taiga Mori and Yasuharu Den and Kristiina Jokinen},
+  title   = {Structure of Nods in Conversation},
+  journal = {PLOS ONE},
+  volume  = {20},
+  number  = {5},
+  pages   = {e0323448},
+  year    = {2025},
+  doi     = {10.1371/journal.pone.0323448}
+}
+```
+
 ## License
 
 The model weights are released under the MIT License.
@@ -89,4 +119,5 @@ The model weights are released under the MIT License.
   - `online/model.pt` は、リアルタイム用の因果的なモデルです。
   - `offline/model.pt` は、録画全体を見るアノテーション補助用のモデルです。
 - **学習データ**：我々の 2 者雑談データ（未発表）と千葉大３人会話コーパス（傳・榎本, 2007, [doi:10.1002/9780470512470.ch17](https://doi.org/10.1002/9780470512470.ch17)）で学習しました。
+- **引用**：論文と我々の 2 者雑談データは *coming soon* 🚧 です。千葉大３人会話コーパスで元から頷きのアノテーションが付いているのはセッション 2 だけで、セッション 1 と 3 は Mori ら (2025) がアノテーションしました。モデルを使う場合は、傳・榎本 (2007) と Mori ら (2025)「Structure of Nods in Conversation」(PLOS ONE) を引用してください（BibTeX は上の Citation にあります）。
 - **ライセンス**：MIT です。
