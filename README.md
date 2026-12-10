@@ -254,7 +254,37 @@ docker compose build --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu
 
 ## 📚 Publication
 
-A paper describing the models and their evaluation is in preparation.
+**MaAI-NodDet.** The paper on the models and their evaluation: *coming soon* 🚧
+
+**Ours.** Our two-party casual conversations in Japanese, one of the two training sets: *coming soon* 🚧
+
+**Chiba University 3-party Conversation Corpus.** The other training set. The corpus comes with nod annotations for session 2 only. The nods in sessions 1 and 3 were annotated by Mori et al. (2025). If you use the models, please cite both:
+- Den and Enomoto (2007), the corpus;
+- Mori et al. (2025), *Structure of Nods in Conversation*, PLOS ONE, the nod annotations of sessions 1 and 3.
+
+```bibtex
+@incollection{den2007chiba,
+  author    = {Yasuharu Den and Mika Enomoto},
+  title     = {A Scientific Approach to Conversational Informatics: Description, Analysis, and Modeling of Human Conversation},
+  booktitle = {Conversational Informatics: An Engineering Approach},
+  editor    = {Toyoaki Nishida},
+  publisher = {Wiley},
+  pages     = {305--330},
+  year      = {2007},
+  doi       = {10.1002/9780470512470.ch17}
+}
+
+@article{mori2025structure,
+  author  = {Taiga Mori and Yasuharu Den and Kristiina Jokinen},
+  title   = {Structure of Nods in Conversation},
+  journal = {PLOS ONE},
+  volume  = {20},
+  number  = {5},
+  pages   = {e0323448},
+  year    = {2025},
+  doi     = {10.1371/journal.pone.0323448}
+}
+```
 
 <br>
 

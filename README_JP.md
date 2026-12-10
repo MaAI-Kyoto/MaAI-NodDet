@@ -254,7 +254,37 @@ docker compose build --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu
 
 ## 📚 論文
 
-モデルと評価を説明する論文を準備中です。
+**MaAI-NodDet**：モデルと評価を説明する論文は *coming soon* 🚧
+
+**Ours**：学習データの一方である我々の 2 者雑談データ（日本語）も *coming soon* 🚧
+
+**千葉大３人会話コーパス**：学習データのもう一方です。コーパスに元から付いている頷きのアノテーションはセッション 2 だけです。セッション 1 と 3 の頷きは、Mori ら (2025) がアノテーションしました。モデルを使う場合は、次の 2 つを引用してください。
+- 傳・榎本 (2007)：コーパス
+- Mori ら (2025)「Structure of Nods in Conversation」PLOS ONE：セッション 1 と 3 の頷きのアノテーション
+
+```bibtex
+@incollection{den2007chiba,
+  author    = {Yasuharu Den and Mika Enomoto},
+  title     = {A Scientific Approach to Conversational Informatics: Description, Analysis, and Modeling of Human Conversation},
+  booktitle = {Conversational Informatics: An Engineering Approach},
+  editor    = {Toyoaki Nishida},
+  publisher = {Wiley},
+  pages     = {305--330},
+  year      = {2007},
+  doi       = {10.1002/9780470512470.ch17}
+}
+
+@article{mori2025structure,
+  author  = {Taiga Mori and Yasuharu Den and Kristiina Jokinen},
+  title   = {Structure of Nods in Conversation},
+  journal = {PLOS ONE},
+  volume  = {20},
+  number  = {5},
+  pages   = {e0323448},
+  year    = {2025},
+  doi     = {10.1371/journal.pone.0323448}
+}
+```
 
 <br>
 
